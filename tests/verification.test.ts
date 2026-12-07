@@ -11,6 +11,7 @@ import {
 } from '../lib/utils/crypto.ts';
 
 import { checkRateLimit } from '../lib/utils/rate-limit.ts';
+import { featureSuggestionSchema } from '../lib/utils/validation.ts';
 import {
   capacityLabel,
   computeStats,
@@ -191,4 +192,29 @@ test('Claim List (group links): includes claimUrl in WhatsApp export', () => {
 
   assert.ok(text.includes('Ada Okafor -> https://chat.whatsapp.com/AbCdEf'));
   assert.ok(text.includes('Still open: Group 2 (1 left)'));
+});
+
+test('Feature Suggestion Validation: enforces minimum detail and sanitizes fields', () => {
+  const tooShort = featureSuggestionSchema.safeParse({
+    category: 'list_rule',
+    message: 'csv',
+  });
+  assert.equal(tooShort.success, false);
+
+  const valid = featureSuggestionSchema.safeParse({
+    category: 'organizer',
+    message: '  Allow exporting the attendance ledger as CSV for lecturers  ',
+    authorName: '  Ada Okafor ',
+    contact: ' @ada ',
+    pagePath: '/manage/k8m2p',
+  });
+  assert.equal(valid.success, true);
+  if (valid.success) {
+    assert.equal(
+      valid.data.message,
+      'Allow exporting the attendance ledger as CSV for lecturers'
+    );
+    assert.equal(valid.data.authorName, 'Ada Okafor');
+    assert.equal(valid.data.contact, '@ada');
+  }
 });

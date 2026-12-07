@@ -147,3 +147,30 @@ export const updateListSchema = z.object({
 });
 
 export type UpdateListInput = z.input<typeof updateListSchema>;
+
+export const FEATURE_CATEGORIES = ['list_rule', 'whatsapp', 'organizer', 'other'] as const;
+export type FeatureCategory = (typeof FEATURE_CATEGORIES)[number];
+
+export const featureSuggestionSchema = z.object({
+  category: z.enum(FEATURE_CATEGORIES).default('list_rule'),
+  message: z
+    .string()
+    .trim()
+    .min(8, 'Please share a bit more detail (at least 8 characters).')
+    .max(500, 'Suggestion cannot exceed 500 characters.'),
+  authorName: z
+    .string()
+    .trim()
+    .max(70, 'Name cannot exceed 70 characters.')
+    .optional()
+    .nullable(),
+  contact: z
+    .string()
+    .trim()
+    .max(120, 'Contact cannot exceed 120 characters.')
+    .optional()
+    .nullable(),
+  pagePath: z.string().trim().max(120).optional().nullable(),
+});
+
+export type FeatureSuggestionInput = z.input<typeof featureSuggestionSchema>;

@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
+import { AppFooter } from '@/components/app-footer';
 import { BrandHeader } from '@/components/brand-header';
 import { PublicListView } from '@/components/public-list-view';
 import { PublicListEntry } from '@/lib/types';
@@ -80,13 +81,16 @@ export default async function PublicListPage({ params }: PageProps) {
   const { info } = buildListInfo(list, initialEntries);
 
   return (
-    <main className="flex-1 w-full max-w-lg mx-auto px-4 py-6 sm:py-10">
-      <BrandHeader />
-      <PublicListView
-        initialList={info}
-        initialEntries={initialEntries}
-        initialRequiresAccessCode={requiresAccessCode}
-      />
+    <main className="flex-1 w-full max-w-lg mx-auto px-4 py-6 sm:py-10 flex flex-col justify-between">
+      <div>
+        <BrandHeader />
+        <PublicListView
+          initialList={info}
+          initialEntries={initialEntries}
+          initialRequiresAccessCode={requiresAccessCode}
+        />
+      </div>
+      <AppFooter />
     </main>
   );
 }

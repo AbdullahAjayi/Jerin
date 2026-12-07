@@ -1,3 +1,4 @@
+import { AppFooter } from '@/components/app-footer';
 import { BrandHeader } from '@/components/brand-header';
 import { CreateListForm } from '@/components/create-list-form';
 import { RecentLists } from '@/components/recent-lists';
@@ -22,10 +23,7 @@ export default function HomePage() {
         <RecentLists />
       </div>
 
-      <footer className="mt-12 pt-6 border-t border-[#E6E1D6] flex items-center justify-between text-xs text-[#969188]">
-        <span>Jerin · Group-chat lists</span>
-        <span className="font-mono">No login needed</span>
-      </footer>
+      <AppFooter />
     </main>
   );
 }

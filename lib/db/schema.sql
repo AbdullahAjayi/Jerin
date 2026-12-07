@@ -212,4 +212,23 @@ END;
 $$;
 
 -- Refresh PostgREST schema cache so new columns & RPC parameters work immediately
+-- 6. Feature Requests / Suggestion Slips Table
+CREATE TABLE IF NOT EXISTS feature_requests (
+  id BIGSERIAL PRIMARY KEY,
+  category TEXT NOT NULL CHECK (category IN ('list_rule', 'whatsapp', 'organizer', 'other')) DEFAULT 'other',
+  message TEXT NOT NULL,
+  author_name TEXT,
+  contact TEXT,
+  page_path TEXT,
+  device_token_hash TEXT,
+  status TEXT NOT NULL CHECK (status IN ('NEW', 'PLANNED', 'SHIPPED', 'ARCHIVED')) DEFAULT 'NEW',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_feature_requests_created_at ON feature_requests (created_at DESC);
+
+-- Strict RLS: zero anon/public policies (server-side service role only)
+ALTER TABLE feature_requests ENABLE ROW LEVEL SECURITY;
+
+-- Refresh PostgREST schema cache so new tables, columns & RPC parameters work immediately
 NOTIFY pgrst, 'reload schema';

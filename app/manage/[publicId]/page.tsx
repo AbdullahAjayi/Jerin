@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { AppFooter } from '@/components/app-footer';
 import { BrandHeader } from '@/components/brand-header';
 import { ManageListView } from '@/components/manage-list-view';
 import { buildManagementInfo, fetchEntries, fetchListRow, isManager, mapEntry } from '@/lib/lists/snapshot';
@@ -72,14 +73,17 @@ export default async function ManagePage({ params, searchParams }: ManagePagePro
   const managementInfo = buildManagementInfo(list, initialEntries);
 
   return (
-    <main className="flex-1 w-full max-w-lg mx-auto px-4 py-6 sm:py-10">
-      <BrandHeader />
-      <ManageListView
-        list={managementInfo}
-        initialEntries={initialEntries}
-        managementToken={token}
-        isNew={welcome === '1'}
-      />
+    <main className="flex-1 w-full max-w-lg mx-auto px-4 py-6 sm:py-10 flex flex-col justify-between">
+      <div>
+        <BrandHeader />
+        <ManageListView
+          list={managementInfo}
+          initialEntries={initialEntries}
+          managementToken={token}
+          isNew={welcome === '1'}
+        />
+      </div>
+      <AppFooter />
     </main>
   );
 }
