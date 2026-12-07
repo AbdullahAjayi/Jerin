@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     siteName: 'Jerin',
     images: [
       {
-        url: '/og-image.png',
-        width: 1024,
-        height: 661,
+        url: '/og-image.jpg',
+        width: 972,
+        height: 1024,
         alt: 'Jerin — One link for the group chat',
       },
     ],
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Jerin',
     description: SITE_DESCRIPTION,
-    images: ['/og-image.png'],
+    images: ['/og-image.jpg'],
   },
 };
 
