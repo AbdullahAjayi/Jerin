@@ -1,16 +1,36 @@
 import type { Metadata } from 'next';
 import './globals.css';
 
+const SITE_DESCRIPTION =
+  'Replace messy copy-pasted group chat lists with one live, conflict-free source of truth.';
+
 export const metadata: Metadata = {
+  metadataBase: process.env.NEXT_PUBLIC_APP_URL
+    ? new URL(process.env.NEXT_PUBLIC_APP_URL)
+    : undefined,
   title: {
     default: 'Jerin',
     template: '%s | Jerin',
   },
-  description: 'Shared lists for WhatsApp and group chats.',
+  description: SITE_DESCRIPTION,
   openGraph: {
     title: 'Jerin',
-    description: 'Shared lists for WhatsApp and group chats.',
+    description: SITE_DESCRIPTION,
     siteName: 'Jerin',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1024,
+        height: 661,
+        alt: 'Jerin — One link for the group chat',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Jerin',
+    description: SITE_DESCRIPTION,
+    images: ['/og-image.png'],
   },
 };
 
