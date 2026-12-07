@@ -19,26 +19,22 @@ const CATEGORIES: Array<{
   {
     value: 'list_rule',
     label: 'List rules',
-    placeholder:
-      'e.g., Let a capped list spill extra people onto an automatic waitlist instead of blocking them...',
+    placeholder: 'e.g., Put extra people on a waitlist when a list is full',
   },
   {
     value: 'whatsapp',
     label: 'WhatsApp flow',
-    placeholder:
-      'e.g., Add an option to include matric numbers or short notes alongside names when copying to WhatsApp...',
+    placeholder: 'e.g., Let me copy just the names without the link',
   },
   {
     value: 'organizer',
     label: 'Organizer tools',
-    placeholder:
-      'e.g., Let course reps download the attendance ledger as a CSV sheet for the lecturer...',
+    placeholder: 'e.g., Let me download the list as Excel or CSV',
   },
   {
     value: 'other',
     label: 'Something else',
-    placeholder:
-      'Tell us the group-chat headache you ran into and how Jerin could solve it...',
+    placeholder: 'Write your idea here...',
   },
 ];
 
