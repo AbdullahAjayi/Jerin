@@ -400,7 +400,7 @@ export function CreateListForm() {
 
           {/* CLAIM LIST: Items Builder */}
           {kind === 'slots' && (
-            <div className="bg-[#FBF9F5] border border-[#E6E1D6] rounded-xl p-4 space-y-3">
+            <div className="bg-[#FBF9F5] border border-[#E6E1D6] rounded-xl p-3.5 sm:p-4 space-y-3 overflow-hidden">
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
@@ -424,15 +424,15 @@ export function CreateListForm() {
               </div>
 
               <div className="space-y-2">
-                <div className="flex items-center gap-2 px-1 text-[10px] font-mono uppercase tracking-wider text-[#969188]">
+                <div className="flex items-center gap-1.5 sm:gap-2 px-0.5 text-[10px] font-mono uppercase tracking-wider text-[#969188]">
                   <span className="w-5 shrink-0" />
-                  <span className="flex-1">Item</span>
-                  <span className="w-16 text-center shrink-0">Spots</span>
-                  <span className="w-11 shrink-0" />
+                  <span className="flex-1 min-w-0">Item</span>
+                  <span className="w-11 sm:w-12 text-center shrink-0">Spots</span>
+                  <span className="w-9 shrink-0" />
                 </div>
 
                 {slots.map((s, idx) => (
-                  <div key={s.key} className="flex items-center gap-2">
+                  <div key={s.key} className="flex items-center gap-1.5 sm:gap-2">
                     <span className="font-mono text-xs text-[#969188] w-5 text-right tabular-nums shrink-0">
                       {idx + 1}.
                     </span>
@@ -442,10 +442,11 @@ export function CreateListForm() {
                       onChange={(e) => handleUpdateSlot(s.key, 'label', e.target.value)}
                       placeholder="e.g., Ushering or Topic 1"
                       maxLength={60}
-                      className="flex-1 min-h-[44px] px-3 bg-white border border-[#CEC7B8] rounded-lg text-sm text-[#191716] placeholder:text-[#969188] outline-none focus:border-[#C83E23]"
+                      className="flex-1 min-w-0 min-h-[44px] px-3 bg-white border border-[#CEC7B8] rounded-lg text-[16px] sm:text-sm text-[#191716] placeholder:text-[#969188] outline-none focus:border-[#C83E23]"
                     />
                     <input
                       type="number"
+                      inputMode="numeric"
                       min="1"
                       max="500"
                       value={s.capacity}
@@ -453,14 +454,14 @@ export function CreateListForm() {
                       placeholder="∞"
                       aria-label="Spots available"
                       title="Maximum claims allowed for this item"
-                      className="w-16 min-h-[44px] px-2 bg-white border border-[#CEC7B8] rounded-lg text-sm font-mono text-center text-[#191716] placeholder:text-[#969188] outline-none focus:border-[#C83E23]"
+                      className="w-11 sm:w-12 shrink-0 min-h-[44px] px-1 bg-white border border-[#CEC7B8] rounded-lg text-[16px] sm:text-sm font-mono text-center text-[#191716] placeholder:text-[#969188] outline-none focus:border-[#C83E23] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button
                       type="button"
                       onClick={() => handleRemoveSlot(s.key)}
                       disabled={slots.length <= 1}
                       aria-label="Remove item"
-                      className="min-h-[44px] min-w-[44px] flex items-center justify-center text-[#969188] hover:text-[#C83E23] disabled:opacity-30 rounded-lg hover:bg-[#EDE7DC] transition-colors cursor-pointer"
+                      className="min-h-[44px] w-9 shrink-0 flex items-center justify-center text-[#969188] hover:text-[#C83E23] disabled:opacity-30 rounded-lg hover:bg-[#EDE7DC] transition-colors cursor-pointer"
                     >
                       <X className="w-4 h-4" />
                     </button>

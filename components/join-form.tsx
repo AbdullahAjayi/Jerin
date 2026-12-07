@@ -245,7 +245,7 @@ export function JoinForm({
         )}
 
         <div className="flex gap-2 items-stretch">
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <Input
               type="text"
               placeholder="Your name..."

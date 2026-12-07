@@ -306,10 +306,11 @@ export function CreatorControls({
                             )
                           }
                           maxLength={60}
-                          className="flex-1 min-h-[40px] px-2.5 bg-white border border-[#CEC7B8] rounded-lg text-xs text-[#191716]"
+                          className="flex-1 min-w-0 min-h-[40px] px-2.5 bg-white border border-[#CEC7B8] rounded-lg text-[16px] sm:text-xs text-[#191716]"
                         />
                         <input
                           type="number"
+                          inputMode="numeric"
                           min="1"
                           max="500"
                           placeholder="∞"
@@ -321,13 +322,13 @@ export function CreatorControls({
                               )
                             )
                           }
-                          className="w-16 min-h-[40px] px-2 bg-white border border-[#CEC7B8] rounded-lg text-xs font-mono text-center"
+                          className="w-11 sm:w-12 shrink-0 min-h-[40px] px-1 bg-white border border-[#CEC7B8] rounded-lg text-[16px] sm:text-xs font-mono text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                         />
                         <button
                           type="button"
                           onClick={() => setSlots((prev) => prev.filter((item) => item.key !== s.key))}
                           disabled={slots.length <= 1}
-                          className="min-h-[40px] min-w-[40px] flex items-center justify-center text-[#969188] hover:text-[#C83E23] disabled:opacity-30 cursor-pointer"
+                          className="min-h-[40px] w-9 shrink-0 flex items-center justify-center text-[#969188] hover:text-[#C83E23] disabled:opacity-30 cursor-pointer"
                         >
                           <X className="w-4 h-4" />
                         </button>
