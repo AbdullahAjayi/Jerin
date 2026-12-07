@@ -239,24 +239,21 @@ export function CreateListForm() {
               role="tab"
               aria-selected={active}
               onClick={() => handleSelectKind(k)}
-              className={`min-h-[56px] px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3 ${
-                active
-                  ? 'bg-white border-[#C83E23] ring-1 ring-[#C83E23] shadow-[0_1px_3px_rgba(25,23,22,0.06)]'
-                  : 'bg-[#F4F0E8]/70 border-[#E6E1D6] hover:bg-white hover:border-[#CEC7B8]'
-              }`}
+              className={`min-h-[56px] px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-3 ${active
+                ? 'bg-white border-[#C83E23] ring-1 ring-[#C83E23] shadow-[0_1px_3px_rgba(25,23,22,0.06)]'
+                : 'bg-[#F4F0E8]/70 border-[#E6E1D6] hover:bg-white hover:border-[#CEC7B8]'
+                }`}
             >
               <div
-                className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                  active ? 'bg-[#FDF1EE] text-[#C83E23]' : 'bg-[#EDE7DC] text-[#635F5A]'
-                }`}
+                className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${active ? 'bg-[#FDF1EE] text-[#C83E23]' : 'bg-[#EDE7DC] text-[#635F5A]'
+                  }`}
               >
                 <KindIcon kind={k} className="w-4 h-4" />
               </div>
               <div className="min-w-0">
                 <span
-                  className={`block text-sm font-bold leading-tight truncate ${
-                    active ? 'text-[#191716]' : 'text-[#635F5A]'
-                  }`}
+                  className={`block text-sm font-bold leading-tight truncate ${active ? 'text-[#191716]' : 'text-[#635F5A]'
+                    }`}
                 >
                   {item.label}
                 </span>
@@ -334,11 +331,10 @@ export function CreateListForm() {
                 key={preset.id}
                 type="button"
                 onClick={() => handleApplyPreset(preset)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
-                  isSelected
-                    ? 'bg-[#C83E23] text-white border-[#C83E23]'
-                    : 'bg-white text-[#191716] border-[#E6E1D6] hover:border-[#CEC7B8]'
-                }`}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${isSelected
+                  ? 'bg-[#C83E23] text-white border-[#C83E23]'
+                  : 'bg-white text-[#191716] border-[#E6E1D6] hover:border-[#CEC7B8]'
+                  }`}
               >
                 {preset.label}
               </button>
@@ -500,14 +496,14 @@ export function CreateListForm() {
               <button
                 type="button"
                 onClick={() => setShowPasteImport((v) => !v)}
-                className="flex items-center justify-between w-full py-1.5 text-xs font-semibold text-[#635F5A] hover:text-[#191716] transition-colors cursor-pointer select-none"
+                className="flex items-center justify-between gap-2 w-full py-1.5 text-left text-xs font-semibold text-[#635F5A] hover:text-[#191716] transition-colors cursor-pointer select-none"
               >
-                <span className="flex items-center gap-1.5">
-                  <ClipboardPaste className="w-3.5 h-3.5 text-[#969188]" />
-                  <span>Already started a list in WhatsApp? Paste it here</span>
+                <span className="flex items-center gap-2 min-w-0">
+                  <ClipboardPaste className="w-3.5 h-3.5 text-[#969188] shrink-0" />
+                  <span className="leading-snug">Already started a list in WhatsApp? Paste it here</span>
                 </span>
                 {parsedSeedNames.length > 0 && (
-                  <span className="font-mono text-[11px] text-[#C83E23]">
+                  <span className="font-mono text-[11px] text-[#C83E23] shrink-0">
                     {parsedSeedNames.length} found
                   </span>
                 )}
@@ -539,10 +535,10 @@ export function CreateListForm() {
             <button
               type="button"
               onClick={() => setShowOptions(!showOptions)}
-              className="flex items-center justify-between w-full py-2 text-xs font-semibold text-[#635F5A] hover:text-[#191716] transition-colors cursor-pointer select-none"
+              className="flex items-center justify-between gap-2 w-full py-2 text-left text-xs font-semibold text-[#635F5A] hover:text-[#191716] transition-colors cursor-pointer select-none"
             >
-              <div className="flex items-center gap-1.5">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#969188]" />
+              <div className="flex items-center gap-2 min-w-0">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#969188] shrink-0" />
                 <span>Rules, Cap &amp; Access Code</span>
               </div>
               {showOptions ? (
