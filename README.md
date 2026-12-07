@@ -1,57 +1,60 @@
 # Jerin — Shared Lists for Group Chats
 
-**Jerin** is a fast, mobile-first utility designed to solve the chaos of maintaining shared lists in messaging platforms like WhatsApp.
+Replace messy copy-pasted group chat lists with one live, conflict-free source of truth. Free to use. Open source.
 
-Instead of circulating fragmented messages, overwriting entries, or copying outdated lists, Jerin gives groups a single, conflict-free source of truth that anyone can join in seconds with zero account registration—and cleanly copy back into WhatsApp at any time.
+Instead of circulating fragmented messages, overwriting names, or creating duplicate WhatsApp groups, Jerin gives any group a single link that anyone can open and update in seconds—with zero account registration—and cleanly export back into WhatsApp at any time.
 
 ---
 
-## ⚡ Core Promise
+## Core Promise
 
 > **One link for the group chat. Pick a list type, share the link, and let everyone update it in one place.**
 
 - **Two focused list modes:**
-  1. **Open List:** Numbered attendance, excursions, football squads, or waitlists (with optional cap) — plus a **Paste from WhatsApp** importer to rescue an existing chat chain.
-  2. **Claim List:** Create open positions or roles (volunteer roles, potluck items, shift/presentation slots) and set how many people can claim each one before it fills up.
-- **Zero account creation:** Participants simply open the link and add their entry.
-- **Conflict-free concurrency:** Atomic PostgreSQL row locking ensures that simultaneous submissions never produce numbered gaps, collisions, or over-subscription.
+  1. **Open List:** Numbered attendance, excursions, waitlists, or group orders (with optional cap) — plus a **Paste from WhatsApp** importer to rescue an existing chat chain.
+  2. **Claim List:** Create open items with per-item spot limits (`1` or more) for **group chat links** (so only one canonical WhatsApp invite link gets created per group), **volunteer roles**, **project topics**, or **lab batches**.
+- **Zero account creation:** Participants simply open the link and add their name or claim an open item.
+- **Conflict-free concurrency:** Atomic PostgreSQL row locking (`FOR UPDATE`) ensures simultaneous submissions never produce numbered gaps, duplicate claims, or over-subscription.
+- **One entry per device (on by default):** Backed by a server-minted `HttpOnly` device cookie and browser participant token checked inside the database transaction—automatically unlocking if an entry is removed.
 - **WhatsApp round-trip:** Instant one-tap formatted export:
   ```text
-  *CSC 301 Excursion List*
-  Bus departs at 8:00 AM sharp.
+  *Excursion Sign-up*
+  Bus leaves 8:00 AM Saturday from the main gate.
 
   1. Ada Okafor
   2. Tunde Bakare
   3. Emeka Obi
 
+  _37 spots left_
+
   Join or view live list: https://jerin.app/l/x8k2m9p4
   ```
-- **Live sync:** Gentle background polling every 12 seconds keeps participants synchronized without WebSockets or battery drain.
-- **Participant self-removal:** Devices retain a private browser token allowing participants to remove their own entries if enabled, without hard-locking them from adding friends.
-- **Creator recovery:** Stored in `localStorage` so organizers never lose their private management links.
-- **Dynamic Open Graph preview:** High-trust WhatsApp and social media preview card dynamically displaying list title, capacity count, and open/closed status.
+- **Live sync:** Background polling every 12 seconds keeps everyone synchronized without WebSockets or battery drain.
+- **Participant self-removal & organizer controls:** Participants can remove their own entry (when enabled), while organizers get a private management link (saved in `localStorage` for recovery) to close/reopen, edit, bulk-import, or remove entries.
+- **Dynamic Open Graph preview:** WhatsApp and social link previews dynamically show the list title, mode, status, and live count.
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 - **Framework:** Next.js 16 (App Router) + React 19 + TypeScript (strict mode)
-- **Database:** Supabase PostgreSQL with custom row-locking RPC
-- **Styling:** Tailwind CSS v4 configured with physical stone paper tokens (`STYLE_GUIDE.md`)
+- **Database:** Supabase PostgreSQL with custom row-locking RPC (`add_list_entry`)
+- **Styling:** Tailwind CSS v4 configured with physical stone paper tokens ([`STYLE_GUIDE.md`](STYLE_GUIDE.md))
 - **Validation:** Zod for all server-side request payloads
-- **Icons:** Lucide React (tactile, minimalist)
+- **Icons:** Lucide React
 
 ---
 
-## 🔒 Security & Access Control
+## Security & Access Control
 
-1. **Zero Client-Side Supabase Access:** Row Level Security (RLS) is enabled on all tables with **zero public/anon policies**. All reads and writes are strictly executed server-side via `SUPABASE_SERVICE_ROLE_KEY`.
-2. **Cryptographic Hashing:** Private creator tokens (`management_token`) and device tokens (`participant_token`) are SHA-256 hashed before hitting the database. Hashes are never exposed in client bundles or public APIs.
-3. **In-Memory Rate Limiting:** Self-contained sliding-window IP rate limiting protects list creation, name submission, and access code attempts against automated spam and brute force.
+1. **Zero Client-Side Supabase Access:** Row Level Security (RLS) is enabled on all tables with **zero public/anon policies**. All reads and writes run exclusively server-side via `SUPABASE_SERVICE_ROLE_KEY`.
+2. **Cryptographic Hashing:** Creator tokens (`management_token`), browser participant tokens (`participant_token`), and `HttpOnly` device tokens (`jerin_device_id`) are SHA-256 hashed before hitting the database. Hashes are never exposed in client bundles or public APIs.
+3. **Strict URL & Input Validation:** All payloads are validated with Zod (`claimUrl` accepts `http://` and `https://` URLs only), and protected lists support optional access codes verified in constant time.
+4. **In-Memory Rate Limiting:** Sliding-window IP rate limiting protects list creation, submissions, and access code attempts against spam and brute force.
 
 ---
 
-## 🚀 Quick Start & Setup
+## Quick Start & Setup
 
 ### 1. Clone & Install
 ```bash
@@ -61,11 +64,7 @@ npm install
 ```
 
 ### 2. Configure Environment Variables
-Copy `.env.example` to `.env.local`:
-```bash
-cp .env.example .env.local
-```
-Fill in your Supabase project credentials:
+Create `.env.local` in the project root with your Supabase project credentials:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key-here
@@ -73,11 +72,11 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
 ### 3. Run Database Migration
-Open your Supabase project's **SQL Editor**, paste the contents of [`lib/db/schema.sql`](file:///Users/linuxabdul/codes/jerin/lib/db/schema.sql), and run it. This creates:
-- The `lists` table and index
-- The `list_entries` table and compound index
+Open your Supabase project's **SQL Editor**, paste the contents of [`lib/db/schema.sql`](lib/db/schema.sql), and run it. The script is idempotent and sets up:
+- The `lists` and `list_entries` tables and indexes
 - Strict RLS locks
 - The `add_list_entry` concurrency-safe RPC function
+- A PostgREST schema cache reload (`NOTIFY pgrst, 'reload schema'`)
 
 ### 4. Run Development Server
 ```bash
@@ -87,9 +86,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 🧪 Testing & Verification
+## Testing & Verification
 
-Run the automated test suite covering crypto utils, name normalization, WhatsApp markdown formatting, rate limiting, and concurrent submission simulations:
+Run the automated test suite covering crypto utils, name normalization, WhatsApp formatting, paste import, rate limiting, and concurrent submission / device-lock simulations:
 
 ```bash
 # Run unit and concurrency tests
@@ -104,9 +103,9 @@ npm run build
 
 ---
 
-## 🎨 Design System
+## Design System
 
-All components strictly follow [`STYLE_GUIDE.md`](file:///Users/linuxabdul/codes/jerin/STYLE_GUIDE.md):
+All components strictly follow [`STYLE_GUIDE.md`](STYLE_GUIDE.md):
 - **Canvas:** Warm stone paper (`#FBF9F5`)
 - **Ink:** Deep sumi soot (`#191716`) and secondary slate (`#635F5A`)
 - **Accent:** Sealing-wax vermilion (`#C83E23`)
