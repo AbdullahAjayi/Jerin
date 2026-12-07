@@ -134,7 +134,7 @@ export function ManageListView({
       {/* Top navigation pill */}
       <div className="flex items-center justify-between">
         <Link
-          href={`/l/${list.publicId}`}
+          href={`/${list.publicId}`}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#635F5A] hover:text-[#C83E23] transition-colors py-1.5 px-2.5 rounded-md hover:bg-[#F4F0E8] min-h-[44px]"
         >
           <ArrowLeft className="w-3.5 h-3.5" />

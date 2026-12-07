@@ -43,7 +43,7 @@ export function RecentLists() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <Link
-                    href={`/l/${item.publicId}`}
+                    href={`/${item.publicId}`}
                     className="font-medium text-sm text-[#191716] hover:text-[#C83E23] truncate block"
                   >
                     {item.title}
@@ -62,7 +62,7 @@ export function RecentLists() {
               </div>
 
               <Link
-                href={`/manage/${item.publicId}?token=${item.managementToken}`}
+                href={`/manage/${item.publicId}?t=${item.managementToken}`}
                 className="text-xs font-medium px-3 py-1.5 bg-[#F4F0E8] hover:bg-[#EDE7DC] text-[#191716] rounded-md transition-colors flex items-center gap-1 min-h-[44px] shrink-0"
               >
                 <span>Manage</span>

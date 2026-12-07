@@ -27,7 +27,7 @@ Instead of circulating fragmented messages, overwriting names, or creating dupli
 
   _37 spots left_
 
-  Join or view live list: https://jerin.app/l/x8k2m9p4
+  Join or view live list: https://jerin.app/k8m2p
   ```
 - **Live sync:** Background polling every 12 seconds keeps everyone synchronized without WebSockets or battery drain.
 - **Participant self-removal & organizer controls:** Participants can remove their own entry (when enabled), while organizers get a private management link (saved in `localStorage` for recovery) to close/reopen, edit, bulk-import, or remove entries.

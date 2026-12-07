@@ -4,23 +4,39 @@ import crypto from 'node:crypto';
 const PUBLIC_ID_ALPHABET = '23456789abcdefghjkmnpqrstuvwxyz';
 const ACCESS_CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 
+const RESERVED_IDS = new Set([
+  'admin',
+  'about',
+  'manage',
+  'health',
+  'terms',
+  'privacy',
+  'login',
+  'signup',
+  'robots',
+  'sitemap',
+]);
+
 /**
- * Generate a random, non-guessable short public ID (default: 8 chars).
+ * Generate a random, non-guessable short public ID (default: 5 chars).
  */
-export function generatePublicId(length = 8): string {
-  const bytes = crypto.randomBytes(length);
+export function generatePublicId(length = 5): string {
   let result = '';
-  for (let i = 0; i < length; i++) {
-    result += PUBLIC_ID_ALPHABET[bytes[i] % PUBLIC_ID_ALPHABET.length];
-  }
+  do {
+    const bytes = crypto.randomBytes(length);
+    result = '';
+    for (let i = 0; i < length; i++) {
+      result += PUBLIC_ID_ALPHABET[bytes[i] % PUBLIC_ID_ALPHABET.length];
+    }
+  } while (RESERVED_IDS.has(result));
   return result;
 }
 
 /**
- * Generate a high-entropy management token (64 hex characters from 32 random bytes).
+ * Generate a compact, high-entropy management token (16 URL-safe chars from 12 random bytes = 96 bits).
  */
 export function generateManagementToken(): string {
-  return crypto.randomBytes(32).toString('hex');
+  return crypto.randomBytes(12).toString('base64url');
 }
 
 /**

@@ -8,7 +8,7 @@ import Link from 'next/link';
 
 interface ManagePageProps {
   params: Promise<{ publicId: string }>;
-  searchParams: Promise<{ token?: string; welcome?: string }>;
+  searchParams: Promise<{ t?: string; token?: string; welcome?: string }>;
 }
 
 function TokenError({ publicId, title, body }: { publicId: string; title: string; body: string }) {
@@ -25,7 +25,7 @@ function TokenError({ publicId, title, body }: { publicId: string; title: string
         </div>
         <div className="pt-2">
           <Link
-            href={`/l/${publicId}`}
+            href={`/${publicId}`}
             className="inline-flex items-center min-h-[44px] text-xs font-semibold px-4 bg-[#F4F0E8] hover:bg-[#EDE7DC] text-[#191716] rounded-lg transition-colors"
           >
             Go to public list
@@ -38,7 +38,8 @@ function TokenError({ publicId, title, body }: { publicId: string; title: string
 
 export default async function ManagePage({ params, searchParams }: ManagePageProps) {
   const { publicId } = await params;
-  const { token, welcome } = await searchParams;
+  const { t, token: legacyToken, welcome } = await searchParams;
+  const token = t || legacyToken;
 
   if (!token) {
     return (

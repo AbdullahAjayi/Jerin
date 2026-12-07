@@ -19,11 +19,11 @@ import {
   parsePastedList,
 } from '../lib/lists/logic.ts';
 
-test('Crypto Utils: generatePublicId creates unique non-guessable IDs', () => {
-  const id1 = generatePublicId(8);
-  const id2 = generatePublicId(8);
-  assert.equal(id1.length, 8);
-  assert.equal(id2.length, 8);
+test('Crypto Utils: generatePublicId creates short unique non-guessable IDs', () => {
+  const id1 = generatePublicId();
+  const id2 = generatePublicId();
+  assert.equal(id1.length, 5);
+  assert.equal(id2.length, 5);
   assert.notEqual(id1, id2);
   // Ensure no ambiguous characters (0, O, 1, I, L)
   assert.match(id1, /^[23456789abcdefghjkmnpqrstuvwxyz]+$/);
@@ -35,10 +35,10 @@ test('Crypto Utils: generateAccessCode creates clean uppercase code', () => {
   assert.match(code, /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]+$/);
 });
 
-test('Crypto Utils: generateManagementToken produces 64-char hex token', () => {
+test('Crypto Utils: generateManagementToken produces compact 16-char base64url token', () => {
   const token = generateManagementToken();
-  assert.equal(token.length, 64);
-  assert.match(token, /^[0-9a-f]{64}$/);
+  assert.equal(token.length, 16);
+  assert.match(token, /^[A-Za-z0-9_-]{16}$/);
 });
 
 test('Crypto Utils: hashToken produces consistent SHA-256 hex string', () => {

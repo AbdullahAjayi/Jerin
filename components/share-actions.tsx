@@ -30,9 +30,9 @@ export function ShareActions({
 
   const getPublicUrl = () => {
     if (typeof window !== 'undefined') {
-      return `${window.location.origin}/l/${publicId}`;
+      return `${window.location.origin}/${publicId}`;
     }
-    return `/l/${publicId}`;
+    return `/${publicId}`;
   };
 
   const formattedText = formatListForWhatsApp({

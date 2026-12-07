@@ -45,6 +45,7 @@ export function mapEntry(
 }
 
 export async function fetchListRow(publicId: string): Promise<DbList | null> {
+  if (!/^[a-zA-Z0-9_-]{4,32}$/.test(publicId)) return null;
   const supabase = createServerAdminClient();
   const { data, error } = await supabase
     .from('lists')

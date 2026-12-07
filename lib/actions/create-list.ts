@@ -64,8 +64,7 @@ export async function createList(rawInput: CreateListInput): Promise<CreateListR
 
     const config = normalizeConfig(kind, rawConfig);
 
-    // 3. Generate tokens
-    const publicId = generatePublicId(8);
+    // 3. Generate short ID & compact management token
     const managementToken = generateManagementToken();
     const managementTokenHash = hashToken(managementToken);
 
@@ -77,27 +76,36 @@ export async function createList(rawInput: CreateListInput): Promise<CreateListR
           : generateAccessCode(5);
     }
 
-    // Capacity applies to Open Lists (signup); Claim Lists (slots) cap per position
+    // Capacity applies to Open Lists (signup); Claim Lists (slots) cap per item
     const effectiveMax = kind === 'signup' ? maxEntries || null : null;
 
-    // 4. Insert into database
+    // 4. Insert into database (retry on rare 5-char public_id collision)
     const supabase = createServerAdminClient();
-    const { error: insertError } = await supabase.from('lists').insert({
-      public_id: publicId,
-      kind,
-      config,
-      creator_name: creatorName.trim(),
-      title: title.trim(),
-      description: description?.trim() || null,
-      access_code: accessCode,
-      management_token_hash: managementTokenHash,
-      max_entries: effectiveMax,
-      allow_duplicates: false,
-      allow_self_removal: allowSelfRemoval,
-      one_per_device: onePerDevice,
-      status: 'ACTIVE',
-      expires_at: expiresAt || null,
-    });
+    let publicId = '';
+    let insertError: { code?: string } | null = null;
+
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      publicId = generatePublicId(5);
+      const { error } = await supabase.from('lists').insert({
+        public_id: publicId,
+        kind,
+        config,
+        creator_name: creatorName.trim(),
+        title: title.trim(),
+        description: description?.trim() || null,
+        access_code: accessCode,
+        management_token_hash: managementTokenHash,
+        max_entries: effectiveMax,
+        allow_duplicates: false,
+        allow_self_removal: allowSelfRemoval,
+        one_per_device: onePerDevice,
+        status: 'ACTIVE',
+        expires_at: expiresAt || null,
+      });
+
+      insertError = error;
+      if (!error || error.code !== '23505') break;
+    }
 
     if (insertError) {
       console.error('Database error in createList:', insertError);

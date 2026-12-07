@@ -218,7 +218,7 @@ export function CreateListForm() {
         // Ignore localStorage error
       }
 
-      router.push(`/manage/${res.publicId}?token=${res.managementToken}&welcome=1`);
+      router.push(`/manage/${res.publicId}?t=${res.managementToken}&welcome=1`);
     } catch {
       setError('A connection error occurred. Please check your network.');
       setIsLoading(false);
