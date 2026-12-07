@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #FBF9F5;
+  --card: #FFFFFF;
+  --subtle: #F4F0E8;
+  --active: #EDE7DC;
+  --border: #E6E1D6;
+  --border-strong: #CEC7B8;
+  --ink-primary: #191716;
+  --ink-secondary: #635F5A;
+  --ink-tertiary: #969188;
+
+  --vermilion: #C83E23;
+  --vermilion-hover: #B0341B;
+  --vermilion-soft: #FDF1EE;
+  --vermilion-border: #F7C7BD;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
+  --color-subtle: var(--subtle);
+  --color-active: var(--active);
+  --color-border-hairline: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-tertiary: var(--ink-tertiary);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-vermilion: var(--vermilion);
+  --color-vermilion-hover: var(--vermilion-hover);
+  --color-vermilion-soft: var(--vermilion-soft);
+  --color-vermilion-border: var(--vermilion-border);
+
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle ledger paper feel */
+.ledger-container {
+  max-width: 512px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Enforce crisp tabular numbers for list indexes and codes */
+.tabular-numbers {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
