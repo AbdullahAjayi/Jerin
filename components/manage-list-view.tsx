@@ -260,7 +260,7 @@ export function ManageListView({
         </div>
       )}
 
-      {/* Mode-specific Ledger Board with Organizer Powers */}
+      {/* Mode-specific List Board with Organizer Powers */}
       <ListBoard
         kind={list.kind}
         entries={entries}

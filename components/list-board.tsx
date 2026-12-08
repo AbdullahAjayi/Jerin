@@ -177,7 +177,7 @@ export function ListBoard({
   }
 
   /* ------------------------------------------------------------------------ */
-  /* OPEN LIST (NUMBERED LEDGER)                                              */
+  /* OPEN LIST (NUMBERED LIST)                                                */
   /* ------------------------------------------------------------------------ */
   const q = search.trim().toLowerCase();
   const filteredEntries = q
@@ -192,7 +192,7 @@ export function ListBoard({
         <div className="flex items-center gap-1.5">
           <ClipboardList className="w-3.5 h-3.5 text-[#635F5A]" />
           <span className="text-xs font-semibold uppercase tracking-wider text-[#635F5A]">
-            Participant Ledger ({entries.length})
+            Participants ({entries.length})
           </span>
         </div>
         {refreshButton}

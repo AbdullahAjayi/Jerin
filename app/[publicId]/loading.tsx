@@ -18,7 +18,7 @@ export default function Loading() {
         <div className="w-28 h-12 bg-[#EDE7DC] rounded-lg" />
       </div>
 
-      {/* Ledger skeleton rows */}
+      {/* List skeleton rows */}
       <div className="bg-white border border-[#E6E1D6] rounded-2xl p-4 space-y-3">
         <div className="w-32 h-4 bg-[#EDE7DC] rounded" />
         <div className="h-10 bg-[#FBF9F5] rounded" />

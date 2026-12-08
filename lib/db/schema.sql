@@ -227,8 +227,16 @@ CREATE TABLE IF NOT EXISTS feature_requests (
 
 CREATE INDEX IF NOT EXISTS idx_feature_requests_created_at ON feature_requests (created_at DESC);
 
+CREATE TABLE IF NOT EXISTS feature_request_votes (
+  request_id BIGINT NOT NULL REFERENCES feature_requests(id) ON DELETE CASCADE,
+  device_token_hash TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (request_id, device_token_hash)
+);
+
 -- Strict RLS: zero anon/public policies (server-side service role only)
 ALTER TABLE feature_requests ENABLE ROW LEVEL SECURITY;
+ALTER TABLE feature_request_votes ENABLE ROW LEVEL SECURITY;
 
 -- Refresh PostgREST schema cache so new tables, columns & RPC parameters work immediately
 NOTIFY pgrst, 'reload schema';

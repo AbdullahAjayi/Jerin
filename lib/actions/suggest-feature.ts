@@ -1,5 +1,6 @@
 'use server';
 
+import crypto from 'node:crypto';
 import { createServerAdminClient } from '@/lib/db/supabase-server';
 import { DEVICE_COOKIE_NAME } from '@/lib/lists/snapshot';
 import { getClientIp } from '@/lib/utils/client-ip';
@@ -15,6 +16,29 @@ export interface SuggestFeatureResult {
   success: boolean;
   slipNumber?: number;
   error?: string;
+}
+
+export interface ToggleVoteResult {
+  success: boolean;
+  voted?: boolean;
+  votes?: number;
+  error?: string;
+}
+
+async function getOrMintDeviceHash(): Promise<string> {
+  const cookieStore = await cookies();
+  let deviceId = cookieStore.get(DEVICE_COOKIE_NAME)?.value;
+  if (!deviceId || deviceId.length < 16) {
+    deviceId = `dv_${crypto.randomBytes(24).toString('hex')}`;
+    cookieStore.set(DEVICE_COOKIE_NAME, deviceId, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 365,
+    });
+  }
+  return hashToken(deviceId);
 }
 
 export async function suggestFeature(
@@ -45,13 +69,9 @@ export async function suggestFeature(
     }
 
     const { category, message, authorName, contact, pagePath } = parsed.data;
+    const deviceTokenHash = await getOrMintDeviceHash();
 
-    // 3. Optional hashed device reference (never raw)
-    const cookieStore = await cookies();
-    const deviceId = cookieStore.get(DEVICE_COOKIE_NAME)?.value;
-    const deviceTokenHash = deviceId ? hashToken(deviceId) : null;
-
-    // 4. Persist suggestion
+    // 3. Persist suggestion
     const supabase = createServerAdminClient();
     const { data, error } = await supabase
       .from('feature_requests')
@@ -74,6 +94,15 @@ export async function suggestFeature(
       };
     }
 
+    // 4. Cast initial vote from the author's device (best-effort)
+    try {
+      await supabase
+        .from('feature_request_votes')
+        .insert({ request_id: data.id, device_token_hash: deviceTokenHash });
+    } catch {
+      // Ignore best-effort vote errors
+    }
+
     return {
       success: true,
       slipNumber: Number(data.id),
@@ -84,5 +113,65 @@ export async function suggestFeature(
       success: false,
       error: 'An unexpected error occurred. Please try again.',
     };
+  }
+}
+
+export async function toggleFeatureVote(requestId: number): Promise<ToggleVoteResult> {
+  try {
+    if (!Number.isInteger(requestId) || requestId <= 0) {
+      return { success: false, error: 'Invalid suggestion.' };
+    }
+
+    const clientIp = await getClientIp();
+    const rateLimit = checkRateLimit(`vote:${clientIp}`, {
+      limit: 60,
+      windowMs: 60 * 1000,
+    });
+    if (!rateLimit.allowed) {
+      return { success: false, error: 'Slow down a moment before voting again.' };
+    }
+
+    const deviceTokenHash = await getOrMintDeviceHash();
+    const supabase = createServerAdminClient();
+
+    const { data: existing } = await supabase
+      .from('feature_request_votes')
+      .select('request_id')
+      .eq('request_id', requestId)
+      .eq('device_token_hash', deviceTokenHash)
+      .maybeSingle();
+
+    let voted = false;
+    if (existing) {
+      await supabase
+        .from('feature_request_votes')
+        .delete()
+        .eq('request_id', requestId)
+        .eq('device_token_hash', deviceTokenHash);
+      voted = false;
+    } else {
+      const { error: insertError } = await supabase
+        .from('feature_request_votes')
+        .insert({ request_id: requestId, device_token_hash: deviceTokenHash });
+      if (insertError && insertError.code !== '23505') {
+        console.error('Error toggling feature vote:', insertError);
+        return { success: false, error: 'Could not save vote.' };
+      }
+      voted = true;
+    }
+
+    const { count } = await supabase
+      .from('feature_request_votes')
+      .select('*', { count: 'exact', head: true })
+      .eq('request_id', requestId);
+
+    return {
+      success: true,
+      voted,
+      votes: count ?? 0,
+    };
+  } catch (err) {
+    console.error('Unexpected error in toggleFeatureVote:', err);
+    return { success: false, error: 'Could not save vote.' };
   }
 }

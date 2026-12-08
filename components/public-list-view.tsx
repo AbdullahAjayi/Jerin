@@ -203,7 +203,7 @@ export function PublicListView({
         />
       </div>
 
-      {/* Mode-specific Ledger Board */}
+      {/* Mode-specific List Board */}
       <ListBoard
         kind={list.kind}
         entries={entries}

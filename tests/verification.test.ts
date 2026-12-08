@@ -203,7 +203,7 @@ test('Feature Suggestion Validation: enforces minimum detail and sanitizes field
 
   const valid = featureSuggestionSchema.safeParse({
     category: 'organizer',
-    message: '  Allow exporting the attendance ledger as CSV for lecturers  ',
+    message: '  Allow exporting the attendance list as CSV for lecturers  ',
     authorName: '  Ada Okafor ',
     contact: ' @ada ',
     pagePath: '/manage/k8m2p',
@@ -212,7 +212,7 @@ test('Feature Suggestion Validation: enforces minimum detail and sanitizes field
   if (valid.success) {
     assert.equal(
       valid.data.message,
-      'Allow exporting the attendance ledger as CSV for lecturers'
+      'Allow exporting the attendance list as CSV for lecturers'
     );
     assert.equal(valid.data.authorName, 'Ada Okafor');
     assert.equal(valid.data.contact, '@ada');
